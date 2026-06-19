@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>爱游戏 · 站点介绍与可信说明</title>
+    <style>
+        /* ---------- 全局重置 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4fafc;          /* 极淡青蓝底 */
+            color: #134e4a;               /* 深蓝绿文字 */
+            line-height: 1.6;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- 主容器：网格卡片风格 ---------- */
+        .page-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+            width: 100%;
+        }
+
+        /* ---------- 通用卡片 ---------- */
+        .card {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 2rem 1.6rem;
+            box-shadow: 0 8px 24px rgba(20, 95, 90, 0.06);
+            border: 1px solid #d6edee;
+            transition: box-shadow 0.25s;
+            backdrop-filter: blur(2px);
+        }
+        .card:hover {
+            box-shadow: 0 12px 32px rgba(13, 115, 110, 0.10);
+        }
+
+        /* ---------- 蓝绿色点缀细节 ---------- */
+        .accent-border {
+            border-left: 6px solid #14b8a6;
+            padding-left: 1.2rem;
+        }
+
+        .accent-badge {
+            display: inline-block;
+            background: #ccfbf1;
+            color: #0f766e;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+        }
+
+        /* ---------- 标题 ---------- */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0d3d3a;
+            margin-bottom: 0.4rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #115e59;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        h2::before {
+            content: "◆";
+            color: #2dd4bf;
+            font-size: 1.3rem;
+            margin-right: 0.25rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1a5c57;
+            margin-bottom: 0.6rem;
+        }
+
+        /* ---------- 段落、列表 ---------- */
+        p {
+            margin-bottom: 1rem;
+            max-width: 72ch;
+        }
+
+        p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .intro-text {
+            font-size: 1.08rem;
+            color: #1b4b47;
+        }
+
+        a {
+            color: #0d9488;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1.5px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        a:hover {
+            color: #0f766e;
+            border-bottom-color: #5eead4;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            gap: 0.9rem;
+            margin: 1.2rem 0 0.6rem;
+        }
+
+        li {
+            padding-left: 1.6rem;
+            position: relative;
+        }
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #2dd4bf;
+            font-weight: 600;
+        }
+
+        /* ---------- 两列/三列网格（卡片内部灵活使用） ---------- */
+        .grid-2,
+        .grid-3 {
+            display: grid;
+            gap: 1.2rem;
+            margin: 1.6rem 0;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .info-chip {
+            background: #eef9f7;
+            padding: 0.9rem 1.2rem;
+            border-radius: 24px;
+            border: 1px solid #d5f0eb;
+            transition: background 0.2s;
+        }
+        .info-chip:hover {
+            background: #d9f7f0;
+        }
+
+        .info-chip strong {
+            display: block;
+            font-size: 1rem;
+            color: #0f766e;
+            margin-bottom: 0.2rem;
+        }
+        .info-chip span {
+            font-size: 0.92rem;
+            color: #1f5f59;
+        }
+
+        /* ---------- 自然链接段落（faq摘要等） ---------- */
+        .faq-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #d5edea;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #0d5c56;
+        }
+
+        .trust-note {
+            background: #f0fdfb;
+            border-radius: 28px;
+            padding: 1.4rem 1.6rem;
+            border: 1px solid #a7f3d0;
+            margin-top: 0.8rem;
+        }
+
+        /* ---------- 按钮（点缀用） ---------- */
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid #14b8a6;
+            color: #0d9488;
+            padding: 0.5rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: default;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-ghost:hover {
+            background: #14b8a6;
+            color: #ffffff;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 720px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .card {
+                padding: 1.5rem 1rem;
+                border-radius: 26px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.35rem;
+            }
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .intro-text {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 721px) and (max-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* 小细节：分割线 */
+        .divider-light {
+            height: 2px;
+            background: linear-gradient(90deg, #c1ece4, #d6edee, transparent);
+            margin: 1rem 0 1.6rem 0;
+            border: 0;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: #3b7b75;
+            text-align: center;
+            border-top: 1px solid #cdeae6;
+            padding-top: 1.6rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-grid">
+
+        <!-- ===== HERO 主视觉 + 站点身份 ===== -->
+        <section class="card" style="padding-bottom: 1.8rem;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;">
+                <div style="flex: 2; min-width: 220px;">
+                    <h1>爱游戏 · 可信站点</h1>
+                    <p class="intro-text accent-border" style="margin-top: 0.6rem;">
+                        一个聚焦于游戏资讯、平台动态与内容聚合的独立站点。
+                        这里不追逐浮夸标题，而是以信息卡片与段落导读的方式，
+                        为对数字娱乐有真实兴趣的读者提供可溯源的介绍。
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; margin: 1.2rem 0 0.6rem;">
+                        <span class="accent-badge">📋 持续整理</span>
+                        <span class="accent-badge">🧩 可信说明</span>
+                        <span class="accent-badge">🌐 面向大众</span>
+                    </div>
+                </div>
+                <!-- 装饰性占位（非内容） -->
+                <div style="flex: 0 0 60px; height: 60px; background: radial-gradient(circle, #5eead4 0%, #ccfbf1 80%); border-radius: 30px; opacity: 0.4; margin-right: 0.2rem;"></div>
+            </div>
+
+            <!-- 核心链接嵌入自然句子 -->
+            <p style="margin-top: 1.4rem; font-size: 1rem; background: #e5f7f2; padding: 0.8rem 1.2rem; border-radius: 40px;">
+                <span style="font-weight: 500;">📌 站点入口：</span>
+                如果你正在寻找一个游戏领域的信息起点，可以了解 
+                <a href="https://officialaiyouxi.com.cn">爱游戏</a> 
+                所整合的内容视角 —— 它从站点介绍与可信说明展开，而非单纯罗列链接。
+            </p>
+        </section>
+
+        <!-- ===== 用途卡片（信息卡片式） ===== -->
+        <section class="card">
+            <h2>用途场景</h2>
+            <div class="grid-2">
+                <div class="info-chip">
+                    <strong>🔍 游戏内容索引</strong>
+                    <span>整理平台动态、产品资讯、社区观察，以卡片式信息降低筛选成本。</span>
+                </div>
+                <div class="info-chip">
+                    <strong>📚 背景阅读</strong>
+                    <span>面向希望了解游戏生态的用户，提供相对克制的介绍与段落导读。</span>
+                </div>
+                <div class="info-chip">
+                    <strong>🧭 导航参考</strong>
+                    <span>作为信息聚合的一环，帮助读者发现值得关注的游戏相关话题。</span>
+                </div>
+                <div class="info-chip">
+                    <strong>⚙️ 持续更新</strong>
+                    <span>内容结构随信息环境调整，不承诺时效但保持真实。</span>
+                </div>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.95rem; color: #22665f;">
+                <span class="btn-ghost" style="cursor: default;">✔ 无诱导表述</span>
+                <span class="btn-ghost" style="margin-left: 0.6rem; border-color: #9ad9cf;">✔ 卡片化阅读</span>
+            </div>
+        </section>
+
+        <!-- ===== 适合人群 + 可信说明 ===== -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem;">
+            <section class="card">
+                <h2>适合人群</h2>
+                <ul>
+                    <li><strong>轻度游戏关注者</strong> —— 希望有一个不煽情的信息窗口，了解行业动向与平台内容。</li>
+                    <li><strong>信息梳理型读者</strong> —— 偏好卡片式、分块阅读，而非长文轰炸。</li>
+                    <li><strong>可信度优先的用户</strong> —— 站点以介绍与说明为主，不鼓吹、不夸大。</li>
+                    <li><strong>移动端浏览习惯</strong> —— 页面针对手机与平板做了响应式优化。</li>
+                </ul>
+                <div class="trust-note" style="margin-top: 0.8rem;">
+                    <span style="font-weight: 600;">🧾 可信说明：</span>
+                    内容基于公开信息与站点定位整理，不包含诱导点击或虚假承诺。
+                    引用与描述力求可验证，无隐藏利益相关。
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>内容切面</h2>
+                <p style="font-size: 0.98rem;">
+                    从站点介绍与可信说明的角度，<a href="https://officialaiyouxi.com.cn">爱游戏</a> 
+                    所展示的是经过筛选与分类的游戏相关摘要，而非算法推荐流。
+                    每个卡片都旨在提供可独立理解的片段，同时保持段落之间的承接。
+                </p>
+                <div class="divider-light"></div>
+                <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                    <div><span style="background: #ccfbf1; padding: 0.2rem 0.8rem; border-radius: 30px; font-size: 0.8rem;">🎮 平台动态</span> 整理自公开渠道</div>
+                    <div><span style="background: #ccfbf1; padding: 0.2rem 0.8rem; border-radius: 30px; font-size: 0.8rem;">📰 资讯摘要</span> 非商业化转述</div>
+                    <div><span style="background: #ccfbf1; padding: 0.2rem 0.8rem; border-radius: 30px; font-size: 0.8rem;">🔗 自然链接</span> 仅作为信息延伸</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== FAQ 摘要 + 提示 ===== -->
+        <section class="card">
+            <h2>常见思路摘要</h2>
+            <div class="faq-item">
+                <div class="faq-question">❓ 这个站点的定位是什么？</div>
+                <p style="margin: 0.3rem 0 0 0; font-size: 0.95rem;">
+                    以信息卡片式呈现游戏领域相关内容，侧重站点介绍与可信说明，不提供下载或交易服务。
+                </p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">❓ 内容更新频率如何？</div>
+                <p style="margin: 0.3rem 0 0 0; font-size: 0.95rem;">
+                    现阶段为间歇性整理，以保证准确和克制为前提，不做日更承诺。
+                </p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">❓ 是否有社区或互动模块？</div>
+                <p style="margin: 0.3rem 0 0 0; font-size: 0.95rem;">
+                    当前页面以单向信息呈现为主，暂无用户评论或论坛功能。
+                </p>
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <span class="accent-badge">💡 提示</span> 
+                <span style="margin-left: 0.6rem; font-size: 0.95rem;">如需深入了解，可将 
+                <a href="https://officialaiyouxi.com.cn">爱游戏</a> 加入书签，不定期回看内容结构变化。</span>
+            </div>
+        </section>
+
+        <!-- ===== 自然链接段落（再次出现，符合要求） ===== -->
+        <section class="card" style="padding: 1.6rem 1.6rem;">
+            <p style="font-size: 1rem; margin-bottom: 0.2rem;">
+                <span style="background: #d1f2eb; padding: 0.1rem 0.8rem; border-radius: 30px; font-size: 0.75rem;">🔗 段落嵌入</span>
+                &nbsp; 本页所引用的站点 
+                <a href="https://officialaiyouxi.com.cn">爱游戏</a> 
+                以介绍性内容为主，其页面布局与分类方式适合作为游戏信息浏览的起点之一。
+            </p>
+            <p style="font-size: 0.95rem; margin-top: 0.6rem; color: #23615a;">
+                如果你对上述卡片中的任何一个话题感兴趣，可以通过上方链接直达站点了解更多段落式描述。
+            </p>
+        </section>
+
+        <!-- ===== 页脚 ===== -->
+        <div class="footer-note">
+            <span>爱游戏 · 信息卡片介绍页 &nbsp;|&nbsp; 内容基于公开资料整理</span>
+        </div>
+
+    </div>
+
+</body>
+</html>

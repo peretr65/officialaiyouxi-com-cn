@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peretr65.github.io/officialaiyouxi-com-cn/sitemap.xml
