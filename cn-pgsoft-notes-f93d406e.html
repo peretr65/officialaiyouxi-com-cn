@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 PG 游戏 | 产品说明与服务介绍</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f4f5f7;
+            color: #1e2229;
+            line-height: 1.6;
+        }
+        /* 深色头图 */
+        .hero {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 70%;
+            height: 80%;
+            background: radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #f1f5f9;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero p.sub {
+            max-width: 640px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            color: #94a3b8;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+        /* 浅色正文区 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+        .section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .section h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.2rem;
+            color: #0f172a;
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+        }
+        .section p {
+            margin-bottom: 1rem;
+            color: #2d3748;
+            font-size: 1rem;
+        }
+        .section p:last-child { margin-bottom: 0; }
+        /* 强调色链接 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s, border-bottom 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        a:hover {
+            color: #1d4ed8;
+            border-bottom-color: #1d4ed8;
+        }
+        /* 亮点卡片 */
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+        .highlight-card {
+            background: #f8fafc;
+            padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+            border-radius: 16px;
+            border-left: 4px solid #2563eb;
+            transition: background 0.2s;
+        }
+        .highlight-card:hover {
+            background: #f1f5f9;
+        }
+        .highlight-card h3 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #0f172a;
+        }
+        .highlight-card p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0;
+        }
+        /* 使用建议 + 场景 */
+        .advice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .advice-item {
+            background: #f8fafc;
+            padding: 1.2rem 1.4rem;
+            border-radius: 14px;
+        }
+        .advice-item strong {
+            display: block;
+            font-weight: 500;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+        }
+        .advice-item span {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        /* FAQ 摘要 */
+        .faq-list {
+            margin: 1.2rem 0 0;
+        }
+        .faq-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item .q {
+            font-weight: 500;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+        }
+        .faq-item .a {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        /* 可信说明脚注 */
+        .footnote {
+            margin-top: 2.5rem;
+            padding: 1.2rem 0;
+            border-top: 1px solid #dce1e8;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #66748a;
+        }
+        .footnote a {
+            color: #2563eb;
+            font-weight: 400;
+        }
+        /* 按钮（非链接）用于装饰 */
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+            cursor: default;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+        /* 响应式 */
+        @media (min-width: 640px) {
+            .hero { padding: 6rem 2rem 5rem; }
+            .hero h1 { font-size: 3rem; }
+            .highlights { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 768px) {
+            .container { padding: 3rem 2rem 5rem; }
+            .section { padding: 2.5rem 3rem; }
+        }
+        @media (max-width: 600px) {
+            .advice-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <div class="badge">产品说明 · 站点介绍</div>
+        <h1>关于 PG 游戏的说明与使用场景</h1>
+        <p class="sub">一份克制且真实的产品介绍，帮助你了解站点定位、内容特点与适合的访问方式。</p>
+    </header>
+
+    <!-- 浅色正文区 -->
+    <main class="container">
+
+        <!-- 站点介绍与摘要 -->
+        <section class="section">
+            <h2>站点介绍</h2>
+            <p>
+                <a href="https://cn-pgsoft-game.com">PG游戏</a> 是一个专注于提供 PG 系列产品信息与说明的独立站点。站内围绕游戏内容、产品特性、使用场景展开叙述，不涉及任何诱导性表述，也不对用户行为作出承诺。我们相信，清晰的信息比夸张的标语更有价值。
+            </p>
+            <p>
+                在整个内容组织上，站点力求保持客观与条理：每一篇说明都经过整理，将产品功能、适用环境以及注意事项分别陈述。无论你是初次接触还是希望进一步了解，都能在这里找到结构化的参考信息。
+            </p>
+        </section>
+
+        <!-- 产品亮点 -->
+        <section class="section">
+            <h2>产品亮点</h2>
+            <div class="highlights">
+                <div class="highlight-card">
+                    <h3>内容结构化</h3>
+                    <p>每个主题均按「概述 — 特点 — 场景 — 提示」的框架组织，减少信息过载，方便快速定位。</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>说明克制</h3>
+                    <p>不使用绝对化、承诺性语言。所有描述均基于可呈现的产品事实，保持信息透明。</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>场景适配</h3>
+                    <p>针对不同使用习惯与设备环境，提供相应的建议，帮助用户根据自身情况做出判断。</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>持续更新</h3>
+                    <p>内容会随着产品变化而修订，确保说明与实际保持一致。每次更新都会保留版本记录。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用建议 + 场景 (二合一) -->
+        <section class="section">
+            <h2>使用建议与常见场景</h2>
+            <p style="margin-bottom: 1.2rem;">不同的访问习惯与需求，对应不同的查阅方式。以下场景可供参考：</p>
+            <div class="advice-grid">
+                <div class="advice-item">
+                    <strong>初步了解</strong>
+                    <span>如果你刚刚接触 <a href="https://cn-pgsoft-game.com">PG游戏</a>，建议从站点首页的概览部分开始，快速建立整体印象。</span>
+                </div>
+                <div class="advice-item">
+                    <strong>深入查阅</strong>
+                    <span>对于某个具体功能或细节，可以直接使用站内的导航或分类索引，找到对应的说明页面。</span>
+                </div>
+                <div class="advice-item">
+                    <strong>移动端浏览</strong>
+                    <span>页面已适配手机与平板，在较小屏幕上同样保持可读性，适合碎片时间翻阅。</span>
+                </div>
+                <div class="advice-item">
+                    <strong>定期回看</strong>
+                    <span>如果产品有更新，站点会同步调整说明。建议隔段时间重新查阅，获取最新内容。</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ 摘要 -->
+        <section class="section">
+            <h2>常见问题摘要</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="q">这个站点是官方吗？</div>
+                    <div class="a">不是。这是一个独立的产品介绍站点，内容基于公开信息与产品本身整理，不代表官方立场。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q">内容是否定期更新？</div>
+                    <div class="a">是的。我们会根据产品变动进行内容修订，但不会过度频繁，以保持稳定与准确。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q">我可以信任这里的说明吗？</div>
+                    <div class="a">我们尽力确保信息真实且克制，不包含夸大或诱导。但建议你结合多个渠道综合判断。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="q">如何获取更多细节？</div>
+                    <div class="a">你可以直接访问 <a href="https://cn-pgsoft-game.com">PG游戏</a>，站内提供了更完整的分类与说明。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 可信但克制的访问说明 -->
+        <section class="section" style="background: #f1f5f9;">
+            <h2 style="border-left-color: #64748b;">关于访问的一点说明</h2>
+            <p>
+                本页及站点整体均不以任何形式承诺收益、成功率或特定结果。所有介绍旨在提供可验证的产品信息，帮助你形成自己的判断。如果你决定进一步了解，建议保持理性，根据自己的需求选择性地参考内容。 
+            </p>
+            <p style="margin-bottom: 0;">
+                我们希望这个站点能成为一个有用的参考工具，而非决策的唯一依据。如有任何疑问，欢迎通过站内方式反馈。
+            </p>
+            <div style="margin-top: 1.5rem;">
+                <span class="btn-outline">了解详情前请先阅读说明</span>
+            </div>
+        </section>
+
+        <!-- 脚注 -->
+        <div class="footnote">
+            独立产品说明站点 · 内容仅用于信息参考 · <a href="https://cn-pgsoft-game.com">PG游戏</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
