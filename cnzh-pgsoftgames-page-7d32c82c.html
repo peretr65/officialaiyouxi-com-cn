@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG游戏 · 站点介绍与可信说明</title>
+    <style>
+        /* reset & base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fafafa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1e1e1e;
+            line-height: 1.7;
+            padding: 2.4rem 1.2rem 3rem;
+        }
+
+        .page {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.02);
+            padding: 2.8rem 2.2rem 3.2rem;
+        }
+
+        /* 导航 */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eaeef2;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .nav-logo {
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            color: #1e3a5f;
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.95rem;
+            color: #3a5a7a;
+            transition: color 0.2s;
+            font-weight: 450;
+        }
+        .nav-links a:hover {
+            color: #0d2b4b;
+        }
+        .nav-cta {
+            background: #eef3f8;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        /* 标题层级 */
+        h1 {
+            font-size: 2rem;
+            font-weight: 550;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.6rem;
+            color: #0b1f33;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin: 2.2rem 0 0.8rem;
+            color: #1e3a5f;
+            letter-spacing: -0.3px;
+        }
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 1.4rem 0 0.5rem;
+            color: #264b6b;
+        }
+
+        /* 正文宽 & 留白 */
+        p, li {
+            font-size: 1rem;
+            max-width: 680px;
+            color: #2d3f4f;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* 卡片场景 */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.6rem 0 2rem;
+        }
+        .scene-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.6rem 1.2rem 1.4rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+        .scene-card:hover {
+            box-shadow: 0 6px 16px rgba(0, 20, 40, 0.04);
+            transform: translateY(-2px);
+        }
+        .scene-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        .scene-card h4 {
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            color: #1d3d5c;
+        }
+        .scene-card p {
+            font-size: 0.92rem;
+            color: #3a546f;
+            margin-bottom: 0;
+        }
+
+        /* 常见说明 (FAQ 摘要) */
+        .faq-block {
+            background: #f4f7fa;
+            padding: 1.4rem 1.6rem;
+            border-radius: 24px;
+            margin: 2rem 0;
+        }
+        .faq-item {
+            margin-bottom: 0.9rem;
+        }
+        .faq-item strong {
+            display: inline-block;
+            font-weight: 550;
+            color: #1a3550;
+            margin-bottom: 0.2rem;
+        }
+        .faq-item p {
+            margin: 0.1rem 0 0.2rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* 引用/可信说明 */
+        .trust-note {
+            background: #ffffff;
+            border-left: 4px solid #b8ccdd;
+            padding: 0.6rem 1.2rem;
+            margin: 1.8rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: normal;
+        }
+
+        /* 链接样式 (自然嵌入) */
+        a {
+            color: #1a4a7a;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(26, 74, 122, 0.2);
+            transition: border-color 0.15s;
+        }
+        a:hover {
+            border-bottom-color: #1a4a7a;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 520px) {
+            .page {
+                padding: 1.8rem 1.2rem 2.2rem;
+                border-radius: 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 0.8rem 1.4rem;
+            }
+            .scene-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-block {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <span class="nav-logo">◈ pg 笔记</span>
+        <div class="nav-links">
+            <a href="#">介绍</a>
+            <a href="#">场景</a>
+            <a href="#">说明</a>
+            <a href="https://cnzh-pgsoftgames.com" class="nav-cta">PG游戏</a>
+        </div>
+    </nav>
+
+    <!-- 核心介绍 -->
+    <h1>关于 PG · 一个真实的站点</h1>
+    <p>
+        很多时候我们只是想找一个信息清楚、浏览顺畅的地方。这里就是 <a href="https://cnzh-pgsoftgames.com">PG游戏</a> 相关内容的整理与索引，不绕弯子，也不堆砌夸张的辞藻。无论你是偶然路过还是特意前来，我们希望这一页能帮你快速了解这个站点的定位、内容逻辑以及一些常见疑问。
+    </p>
+
+    <div class="trust-note">
+        <p><strong>可信说明</strong> — 本页面对站点的介绍基于公开可查的信息和实际使用体验编写。我们不虚构数据，也不做无法兑现的承诺。下面列出的几个场景模块，基本覆盖了大多数访客可能关心的侧面。</p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <h2>三个常见使用场景</h2>
+    <div class="scene-grid">
+        <div class="scene-card">
+            <span class="icon">🧭</span>
+            <h4>浏览与了解</h4>
+            <p>想看看 <a href="https://cnzh-pgsoftgames.com">PG游戏</a> 里有哪些内容分类、界面风格如何，或者只是随手点开几页感受一下信息密度。站点结构清晰，首页和各板块之间切换流畅。</p>
+        </div>
+        <div class="scene-card">
+            <span class="icon">📘</span>
+            <h4>查找特定主题</h4>
+            <p>如果你心里已经有一个方向，可以直接使用站内导航或搜索（如果有），通常能很快定位。多数页面都保留了简洁的文本与必要的说明，不会让你在广告或弹窗里迷路。</p>
+        </div>
+        <div class="scene-card">
+            <span class="icon">📌</span>
+            <h4>验证与参考</h4>
+            <p>有些访客会对比不同来源的信息，那么把 <a href="https://cnzh-pgsoftgames.com">PG游戏</a> 作为一个参照点是有意义的。页面更新有规律，内容逻辑前后一致，适合作为基础参考。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <h2>一些常见说明</h2>
+    <div class="faq-block">
+        <div class="faq-item">
+            <strong>这个站点主要提供什么？</strong>
+            <p>主要是与 PG 相关的信息整理、内容索引和基础介绍。没有隐藏的收费环节，也不会引导你进行任何金融操作。</p>
+        </div>
+        <div class="faq-item">
+            <strong>内容可靠吗？多久更新？</strong>
+            <p>站点内容由维护者根据公开资料和实际体验编写，会按季度或功能更新进行修订。如果你发现过时的信息，也可以通过页面反馈渠道提醒。</p>
+        </div>
+        <div class="faq-item">
+            <strong>如何更好地使用这个站点？</strong>
+            <p>建议从首页的导航开始，顺着你感兴趣的标题点进去。很多页面之间都有上下文链接，可以顺着读下去。不必一次看完，按需浏览就好。</p>
+        </div>
+        <div class="faq-item">
+            <strong>我看到的与其他地方不一致怎么办？</strong>
+            <p>不同来源的侧重点和更新时间不同，信息出现出入是正常的。你可以把 <a href="https://cnzh-pgsoftgames.com">PG游戏</a> 当作其中一个信息来源，再结合其他可靠渠道交叉了解。</p>
+        </div>
+    </div>
+
+    <!-- 一点补充 -->
+    <p style="margin-top: 1.8rem; font-size: 0.95rem; color: #45657c;">
+        这个介绍页不是为了说服谁，而是帮你节省时间。如果你对站点的其他方面有好奇，不妨直接点开 <a href="https://cnzh-pgsoftgames.com">PG游戏</a> 自己看一看——很多疑问在亲自浏览之后自然就有了答案。
+    </p>
+
+    <!-- 轻量脚注 (无功能, 仅装饰) -->
+    <div style="margin-top: 2.8rem; border-top: 1px solid #eaeef2; padding-top: 1rem; font-size: 0.8rem; color: #6b859e; display: flex; justify-content: space-between; flex-wrap: wrap;">
+        <span>内容参考 · PG 站点说明</span>
+        <span>极简留白 · 窄版式</span>
+    </div>
+</div>
+</body>
+</html>
