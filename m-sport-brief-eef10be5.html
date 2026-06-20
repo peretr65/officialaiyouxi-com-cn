@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>熊猫体育 · 动起来的生活</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+    /* 深色头图 hero */
+    .hero {
+      background: linear-gradient(145deg, #0b2027 0%, #1a2f38 80%);
+      padding: 4rem 2rem 4.5rem;
+      text-align: center;
+      color: #e6edf3;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #facc15, #f97316, #facc15);
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 1.2rem auto 2rem;
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .hero .sub {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+    }
+    /* 浅色正文区 */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    /* 优势区 — 卡片网格 */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0,0,0,0.03);
+      transition: transform 0.15s, box-shadow 0.2s;
+      border: 1px solid #e9eef3;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #0f1a2b;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card h3 span {
+      background: #facc15;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .card p {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+    /* 说明区 — 场景段落 */
+    .scene-block {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.2rem 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+      border-left: 6px solid #f97316;
+    }
+    .scene-block h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #0b2027;
+    }
+    .scene-block p {
+      margin-bottom: 1rem;
+      color: #1e293b;
+    }
+    .scene-block a {
+      color: #f97316;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed #f97316;
+      transition: border 0.2s;
+    }
+    .scene-block a:hover {
+      border-bottom: 1px solid #f97316;
+    }
+    /* FAQ 摘要 */
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2rem 1.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+    }
+    .faq-summary h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0b2027;
+      margin-bottom: 1.5rem;
+    }
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 600;
+      color: #1e293b;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .faq-a {
+      color: #475569;
+      padding-left: 0.1rem;
+      font-size: 0.95rem;
+    }
+    .faq-a a {
+      color: #f97316;
+      text-decoration: none;
+      border-bottom: 1px dotted #f97316;
+    }
+    .faq-a a:hover {
+      border-bottom: 1px solid #f97316;
+    }
+    /* 底部链接 */
+    .footer-links {
+      margin-top: 2.8rem;
+      padding-top: 2rem;
+      border-top: 1px solid #d4dce5;
+      text-align: center;
+      color: #475569;
+    }
+    .footer-links a {
+      color: #f97316;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 0.5rem;
+      border-bottom: 1px solid transparent;
+      transition: border 0.2s;
+    }
+    .footer-links a:hover {
+      border-bottom: 1px solid #f97316;
+    }
+    .footer-links .site-name {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero { padding: 3rem 1rem 3.5rem; }
+      .container { padding: 1.5rem 1rem; }
+      .scene-block { padding: 1.5rem 1.2rem; }
+      .faq-summary { padding: 1.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- hero 区 -->
+  <header class="hero">
+    <div class="sub">日常 · 竞技 · 热爱</div>
+    <h1>熊猫体育</h1>
+    <p>无论你是清晨慢跑的独行侠，还是周末球场上挥汗的团队派，<br>
+    <a href="https://m-sport-panda.com" style="color:#facc15; text-decoration:underline; text-underline-offset:3px; border:none;">熊猫体育</a> 
+    陪你一起把运动变成生活里最自然的那部分。</p>
+  </header>
+
+  <!-- 正文区 -->
+  <main class="container">
+
+    <!-- 优势区 -->
+    <section>
+      <h2 style="font-size:1.5rem; font-weight:600; color:#0b2027; margin-bottom:0.25rem;">为什么是这里？</h2>
+      <p style="color:#475569; margin-bottom:1rem;">一个干净、聚焦的体育空间，不嘈杂，不绕路。</p>
+      <div class="advantage-grid">
+        <div class="card">
+          <h3><span></span> 内容扎实</h3>
+          <p>赛事分析、运动知识、装备心得 —— 每篇都经过整理与筛选，不堆砌废话。</p>
+        </div>
+        <div class="card">
+          <h3><span></span> 节奏友好</h3>
+          <p>没有弹窗干扰，没有浮夸标题，信息层级清晰，阅读体验顺畅。</p>
+        </div>
+        <div class="card">
+          <h3><span></span> 氛围轻松</h3>
+          <p>更像一个与朋友聊运动的地方，观点交锋但不失温度。</p>
+        </div>
+        <div class="card">
+          <h3><span></span> 持续更新</h3>
+          <p>关注国内外联赛、户外潮流和大众赛事，内容节奏稳，不盲目追热点。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 说明区 + 场景 -->
+    <section class="scene-block">
+      <h2>运动，不止在赛场</h2>
+      <p>很多人把运动看作“另一件事” —— 要换装备、空出时间、下定决心。但在 <a href="https://m-sport-panda.com">熊猫体育</a> 的视角里，运动可以是一种日常的延伸。通勤路上多走一站，午休时打半小时球，周末带上家人去公园跑跑跳跳，这些微小的片段积累起来，就是生活质量的真实提升。</p>
+      <p>我们分享的不只是专业比赛的回放与战术，也关注普通人怎么动起来、怎么坚持、怎么避免受伤。运动不该有门槛，更不该让人焦虑。</p>
+      <p>你可能在找某个训练动作的纠正方法，或者想了解哪种跑鞋更适合宽脚板，又或者只是好奇最近的马拉松有哪些趣事 —— 这些在 <a href="https://m-sport-panda.com">熊猫体育</a> 都有平实的记录。</p>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <section class="faq-summary">
+      <h2>常见疑问 · 简短回答</h2>
+      <div class="faq-item">
+        <span class="faq-q">🔹 网站适合完全不爱运动的人吗？</span>
+        <div class="faq-a">当然。内容从零基础开始聊，不预设你已经会什么，重在启发兴趣。</div>
+      </div>
+      <div class="faq-item">
+        <span class="faq-q">🔹 内容主要偏向哪些运动？</span>
+        <div class="faq-a">涵盖足球、篮球、跑步、游泳、户外徒步等大众项目，偶尔也会聊聊冷门运动。具体可以到 
+          <a href="https://m-sport-panda.com">熊猫体育</a> 里逛逛。</div>
+      </div>
+      <div class="faq-item">
+        <span class="faq-q">🔹 文章更新频率怎么样？</span>
+        <div class="faq-a">保持每周 3-5 篇，不刷屏，每一篇都认真打磨过。</div>
+      </div>
+      <div class="faq-item">
+        <span class="faq-q">🔹 有社群或讨论区吗？</span>
+        <div class="faq-a">目前以内容为主，后续计划开放评论区，让交流更直接。你可以先通过站内文章了解我们。</div>
+      </div>
+    </section>
+
+    <!-- 底部链接 -->
+    <footer class="footer-links">
+      <p>
+        <span class="site-name">熊猫体育</span> · 
+        <a href="https://m-sport-panda.com">熊猫体育</a>  · 
+        回到首页
+      </p>
+      <p style="margin-top:0.6rem; font-size:0.85rem; color:#64748b;">
+        让运动成为生活习惯，而不是任务清单。
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
